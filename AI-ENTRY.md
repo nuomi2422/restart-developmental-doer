@@ -1,66 +1,74 @@
-# AI 专用入口：先查架构，再读四个平行仓
+# AI 通道：读这个项目的正确顺序
 
-> 适用：外部编码、架构与验证 AI。这里是导航，不是开工授权，也不是游戏世界真值。
->
-> 主人是 **Harness 工程师与架构师**，架构和 Harness 是强项。游戏源码已有大量实机运行内容，不是空项目；先读现有实现与证据，再提修改，不要从“什么都没有做”出发推倒重写。
+> 你是被要求阅读本项目的 AI。目标：5 分钟内知道**这是什么、四个仓怎么用、验证数据在哪、代码到哪一步**。
 
-## 0. 本体入口：DSH 默认 AGENTS.md
+## 0. 入口约定
 
-运行时的本体是 **DSH 的默认 AGENTS.md**（宪法六条 + 项目指针 + 压缩指针 + 规则分层 + 岗位卡）；所有工具、技能和命令都从它延伸。本门面不重造那棵树，只做三件事：用架构 MCP 当项目介绍、给出四仓阅读路线、明确边界。
+- **架构 MCP 是主入口**：公开版 `rdd-architecture-public`（图谱在 rdd-docs-public/图谱，`node cli.mjs arch_overview` 可离线跑）。
+- **AGENTS.md 是指针根**：本仓 AGENTS.md → 本页 → 各仓自己的 AGENTS.md / 规范。
+- **图谱不是世界真值**：设计、源码、构建、安装/加载、实际调用、世界后态必须分开核；`arch_next` 只是候选，不是授权。
 
-## 1. 主入口：架构 MCP
+## 1. 四个仓分别是什么（别平铺着读）
 
-优先使用公开版只读架构 MCP `rdd-architecture-public`。它位于 [rdd-docs-public/图谱](https://github.com/nuomi2422/rdd-docs-public/tree/main/图谱)，按目标、模块、关系、决策和来源展开设计。
-
-```json
-{
-  "mcpServers": {
-    "rdd-architecture-public": {
-      "command": "node",
-      "args": ["<rdd-docs-public 绝对路径>/图谱/mcp/server.mjs"]
-    }
-  }
-}
-```
-
-没有 MCP 客户端时，在 `rdd-docs-public/图谱` 目录直接运行：
-
-```bash
-node cli.mjs arch_overview
-node cli.mjs arch_search 任务链
-node cli.mjs arch_focus taskchain
-node cli.mjs arch_flows
-node cli.mjs arch_verification taskchain
-node cli.mjs arch_impact taskchain
-node cli.mjs arch_integrity
-```
-
-有私有文档权限时，内部 `rdd_architecture` 可作为增强入口；公开 AI 不需要私有权限也能完成第一轮架构定位。
-
-**判断边界：** 图谱是索引，不是世界真值、部署证明或自动派工器。设计、源码、构建、安装/加载、实机行为、效果必须分别核；架构卡不是观察结果；`arch_next` 只是候选，不是授权。
-
-## 2. 四个平行仓都可以读
-
-| 仓库 | 阅读分支 | 用来查什么 |
+| 仓 | 角色 | 你怎么用 |
 |---|---|---|
-| [rdd-docs-public](https://github.com/nuomi2422/rdd-docs-public/tree/main) | `main` | 独立架构知识层：公开图谱、只读 MCP、架构正文与决策 |
-| [minecraft-numen](https://github.com/nuomi2422/minecraft-numen/tree/main) | `main` | 游戏领域实现、Minecraft 适配、AC、任务链、世界观测与测试 |
-| [rdd-harness](https://github.com/nuomi2422/rdd-harness/tree/main) | `main` | 写码/构建/验证/记录/协作工具、注册表、上传纪律 |
-| [restart-developmental-doer](https://github.com/nuomi2422/restart-developmental-doer/tree/master) | `master` | 项目门面、仓库地图、术语、状态与公开阅读顺序 |
+| **rdd-harness** | **本体**：指令与工具 | 先读它的 AGENTS.md（指针树）、registry.json（工具目录）、上传纪律；理解“AI 怎么被组织起来” |
+| **minecraft-numen** | **代码投影证明**：文档里的架构在代码上实现过 | 从 SOURCE-MAP.md 的目录表进；看 RDD 模块，不看上游 Numen 引擎 |
+| **rdd-docs-public** | **记录与展示**：脱敏架构知识层 | 用 `arch_overview → arch_flows → arch_focus` 按目标展开；正文在 架构/ 与 施工/ |
+| **restart-developmental-doer**（本仓） | **导航与状态** | 你正在读的这页 + STATUS + EXPERIMENTS |
 
-私有 `rdd-docs/master` 只在有权限时补充，不能要求公开读者先取得私有凭据。
+私有 `rdd-docs` 是维护主库，含原证，不在公开范围；公开层不承诺可复算。
 
-## 3. 推荐阅读顺序
+## 2. 验证数据预览（方法可体验）
 
-1. `arch_overview` 看总目标与项目地图。
-2. `arch_search` / `arch_focus` 定位模块、父链、关系和证据。
-3. 回四个平行仓读真实源码、测试、注册入口与知识层正文，不把图谱摘要当实现。
-4. 需要判断效果时，沿源码→测试→构建→安装/加载→真实调用→世界后态逐层取证。
-5. 修改前写清文件边界、兼容约束、正反例和未覆盖项；修改后回填证据，不自行把“未验”改成“有效”。
+除了文档，还有可实际使用的数据与工具入口（本地运行时）：
 
-## 4. 当前事实与操作边界
+| 数据 | 入口 | 能回答什么 |
+|---|---|---|
+| 长程行为时间线 | `rdd_timeline` MCP：`list_runs` / `query_timeline` / `get_path` / `summary_window` | 一次运行里它到底做了什么、走了哪条路线 |
+| 学习者证据板 | `rdd_learner_evidence`：`learner_case` | 一次运行的事实序列、覆盖度、明确缺口（只读，不下结论） |
+| 相机与画面 | `numencam` MCP：`cam_state` / `cam_photo` / `cam_timeline` | 实机画面、拍摄记录与机位状态 |
+| 监测台 | `127.0.0.1:8776`（运行监测台服务时） | AI 实际收到的上下文原文、工具原文、任务链/资产/世界事实视图 |
 
-- 源码已有多轮实机运行和局部通过记录，但完整框架、全模组适配与长期稳定尚未整体验收。
-- Harness 管工程可查证性，不拥有游戏世界事实或同伴身体；领域问题回源码，工具问题回 Harness，入口问题回门面。
-- 不自动开启录像、操作游戏、部署或改共享状态；这类动作按当前授权和唯一责任人执行。
-- 门面 `archive/` 只作历史检索，不是当前源码或安装教程。
+> 这些是项目内数据/工具，用来让 AI **体验验证环节的方法论**；公开仓库不复制原始日志。
+
+## 3. Harness 是怎么驱动 AI 的
+
+- **指针树**：全局入口（宪法/项目指针/压缩指针）→ 项目入口 → 按需展开的规范、岗位卡、工具与技能；不把整库灌进上下文。
+- **DSH 里注册的指令与技能**（部分）：
+
+| 指令 / 技能 | 作用 |
+|---|---|
+| `/align` | 核心意图对齐：先查、提问、确认目的与范围，不是压缩菜单 |
+| `/team-execute` | 工程开工：说清要做什么，指挥官自己找正文并报计划 |
+| `/actions` | 非核心指针菜单：add / remove / clean / compress / docs / upload |
+| `rdd-upload` | 上传发布纪律：四仓同批、一个 SHA 一个分支、ls-remote 回执 |
+| `rdd-observer-camera` | 原版观察者附身相机（稳定拍摄） |
+| `numencam` | 相机与控制口：机位、附身、夜视、录制 |
+| `disk-cleanup` | 清理工作垃圾（旧 worktree/构建缓存） |
+| `office*` | 文档、表格、幻灯片、PDF 的生成与校验 |
+| `dsh-remote-doctor` | 排查 Remote 连接/通知/传输问题 |
+
+- **工具注册**：`registry.json` 是工具目录，`tool-layers.json` 是按需发现视图；目录登记不证明已加载或有效。
+
+## 4. 代码与文档的真实关系（先读这段再判断）
+
+- 文档里的架构**已经在代码里完整实现过**：回退 14 天前的那个分支（内部保留，不公开具体 ref）；很多框架类型也在游戏里验证过。
+- 2026-11-28 因回归把公开源码回退到 11 月基线；公开 `main` 是回退后的稳定线，不是“没写完的草稿”。
+- 当前正在按**新宿主版本**（MC 1.21.1 / NeoForge / Numen 0.1.5）重新贴代码；这是重贴，不是推倒重来。
+- 判断“现在到底能跑什么”：看 [STATUS.md](STATUS.md) 与内部施工单回填（071 等），不要只看目录、标题或旧文档日期。
+
+## 5. 5 分钟路线
+
+1. 本页（5 分钟）；
+2. 架构 MCP：`arch_overview` → `arch_flows` → `arch_focus taskchain`（先看任务链线 027）；
+3. 源码：SOURCE-MAP 目录表 → 对应模块；
+4. Harness：AGENTS.md 指针树 + registry + 上传纪律；
+5. 状态与证据：STATUS、EXPERIMENTS、公开决策页；
+6. 想在本地体验验证方法：跑一次 8776 监测台，或调 `rdd_timeline` 看一次 run 的轨迹。
+
+## 6. 边界（必须保留）
+
+- 图谱是索引，不是世界真值、部署证明或自动派工器；
+- 公开层是脱敏投影，不承诺可复算；私有原证不公开；
+- 不把设计、单测或上传说成已部署/有效；不把窄场景通过写成整体验收。
