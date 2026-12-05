@@ -21,47 +21,85 @@
     {
       "path": "timeline.jsonl",
       "bytes": 352585,
-      "sha256": "b2d709753e846dce2e7c528859d14400961d7c4b23b5ec8ea1d5c675add5b7b1"
+      "sha256": "b2d709753e846dce2e7c528859d14400961d7c4b23b5ec8ea1d5c675add5b7b1",
+      "meta": {
+        "role": "完整运行时间线",
+        "timeRange": "2026-11-28T00:44:09.750Z ~ 2026-11-28T01:22:37.874Z",
+        "events": 1296
+      }
     },
     {
       "path": "path.jsonl",
       "bytes": 23578,
-      "sha256": "e5cd6b01792a1bb0e8ca8abfea3b88dc333b329589e0a285695e5dbea140aa23"
+      "sha256": "e5cd6b01792a1bb0e8ca8abfea3b88dc333b329589e0a285695e5dbea140aa23",
+      "meta": {
+        "role": "移动路径",
+        "timeRange": "同 timeline"
+      }
     },
     {
       "path": "index.json",
       "bytes": 799,
-      "sha256": "e6b522876e8839e88327d6c87e3ee8dedb07a9c4cf06dccc20f0fb07ba47a739"
+      "sha256": "e6b522876e8839e88327d6c87e3ee8dedb07a9c4cf06dccc20f0fb07ba47a739",
+      "meta": {
+        "role": "运行计数与首尾",
+        "timeRange": "同 timeline"
+      }
     },
     {
       "path": "query.mjs",
-      "bytes": 1388,
-      "sha256": "6b0d3e73edef0c9a04853ae9c36877850d9f3b9c796bf0bf9d65d07ed04af667"
+      "bytes": 1805,
+      "sha256": "474523cacfe854f076bd916c44be11ce438707cfc23db323b4441b63a74a85bd",
+      "meta": {
+        "role": "查询脚本（默认读当前目录，日期从首条推导）"
+      }
     },
     {
       "path": "ai-sample.jsonl",
       "bytes": 8736,
-      "sha256": "07fd7e6dd9051986ef127817efa6df6548c607549572bf724bc9125de6f94cb4"
+      "sha256": "07fd7e6dd9051986ef127817efa6df6548c607549572bf724bc9125de6f94cb4",
+      "meta": {
+        "role": "监测台 AI 事件抽样",
+        "timeRange": "2026-12-01T15:25:40.297Z ~ 2026-12-02T05:59:06.676Z",
+        "session": "81d28b73-af47-40c2-a371-a63f732c8c66",
+        "lines": 30
+      }
     },
     {
       "path": "tools-sample.jsonl",
       "bytes": 97960,
-      "sha256": "0392e4a7a4a2b3bf9d21d458bd9d41cf0d6914c4aa7b171b1ec09d077641359a"
+      "sha256": "0392e4a7a4a2b3bf9d21d458bd9d41cf0d6914c4aa7b171b1ec09d077641359a",
+      "meta": {
+        "role": "监测台工具调用抽样",
+        "timeRange": "2026-12-02T06:03:59.890Z ~ 2026-12-02T06:19:10.229Z",
+        "session": "50814b3f-52a9-4d89-8eee-e78bf7603e40",
+        "lines": 30
+      }
     },
     {
       "path": "camera-sample.jsonl",
       "bytes": 2838,
-      "sha256": "3c2a090603f30c3c725a25a38784000c4fbeb6527f84f54dce5bb7849c2fd592"
+      "sha256": "3c2a090603f30c3c725a25a38784000c4fbeb6527f84f54dce5bb7849c2fd592",
+      "meta": {
+        "role": "相机时间线抽样",
+        "timeRange": "2026-12-05T02:18:18.158Z ~ 2026-12-05T11:27:38.375Z",
+        "lines": 20
+      }
     },
     {
       "path": "video/self-rescue-60s.mp4",
       "bytes": 10434568,
       "sha256": "906c37c455a6123b27ae45cc73f31b052fd2dfad885bd8fbf58704497d61a213",
-      "note": "61 秒实机录屏；从 116 秒原始录制中截取（10s–70s），未改画面"
+      "note": "61 秒实机录屏；从 116 秒原始录制中截取（10s–70s），未改画面",
+      "meta": {
+        "role": "61 秒实机录屏（116 秒原片截取 10s–70s）",
+        "timeRange": "源录制 2026-11-25"
+      }
     }
   ],
   "video": {
     "source": "numencam 录制（061-b031-natural-self-rescue-20261125-034853）",
     "note": "公开为截取片段，完整录制可在审核期间按需提供"
-  }
+  },
+  "note": "样本来自不同时间/不同运行：timeline 是 2026-11-28 的完整一次；ai/tools/camera 是另外几次运行/监测台抽样，各自时间范围见 meta。不是同一次运行。"
 }
