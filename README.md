@@ -112,8 +112,14 @@ HUMAN.md 只放你真正需要看的东西：一段总介绍、项目决策方�
 游戏没跑也能看，但看到的是**历史**，不是现在。
 
 <p align="center">
-  <img src="assets/images/monitor.png" alt="实机截图：监测台界面，能看到 AI 实际收到的上下文与工具调用" width="100%">
+  <img src="assets/images/monitor.png" alt="实机截图：监测台的任务链页，能看到 AI 实际收到的上下文与工具调用" width="100%">
 </p>
+
+<p align="center">
+  <img src="assets/images/monitor-tokens.png" alt="实机截图：监测台的 Token 消耗速率页，逐轮差分出 token/分钟与每小时走势" width="100%">
+</p>
+
+> 两张均为实机截图：上为任务链本体页，下为 Token 消耗速率页（口径：三套口径不可相加，图中空白不等于 0）。
 
 ## 证据台账
 
