@@ -4,10 +4,10 @@
 
 ## 不装游戏，五分钟看懂（不需要密钥）
 
-1. 读[首页](README.md)第一段，确认这是基于 Numen 的 RDD 研发项目，不是官方 Numen，也不是完成的安装包。
-2. 不懂的词看[十词表](GLOSSARY.md)，再看[状态页](STATUS.md)区分已有部分与待验。
-3. 打开[四包准备范围](https://github.com/nuomi2422/rdd-docs-public/blob/main/施工/055-轮回准备四组并行开发与联调.md)，看到的是计划及接口，不是已运行全部功能的证明。
-4. 想核实现，进入[源码 main](https://github.com/nuomi2422/minecraft-numen/tree/main)：rdd-core 管任务/资产，world-state-core 管观测，plugins 做游戏适配；api/core/ai 是底座与接缝。不要从本门面的归档复制代码。
+1. 读[首页](README.md)，先选通道：人类看 [HUMAN.md](HUMAN.md)（总介绍/决策方向/AGENTS 摘录），AI 看 [AI-ENTRY.md](AI-ENTRY.md)（四仓角色/验证数据/指令表）。
+2. 统一验证口径（2026-12-05）：框架类型已在代码层完整实现过；端到端闭环约 1/4 已验证，3/4 的模块与场景仍未验。详见[状态页](STATUS.md)。
+3. 想核对设计：用公开架构 MCP（图谱目录跑 `cli.mjs arch_overview`）与公开架构正文；施工页看验证顺序，别把计划当已运行证明。
+4. 想看代码：进入[源码 main](https://github.com/nuomi2422/minecraft-numen/tree/main)，按 SOURCE-MAP 的目录表找 RDD 模块；api/core/ai 是底座与接缝。不要从本门面的归档复制代码。
 
 可选：本地只下载本门面并检查入门文件（不编译、不联网调用模型、不启动游戏）。需要 Git，文件夹名可自选：
 
