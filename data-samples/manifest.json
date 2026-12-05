@@ -1,0 +1,57 @@
+{
+  "createdAt": "2026-12-05T14:05:18.522Z",
+  "description": "公开数据样本：一次 38 分钟实机运行（事件 1296 条）＋监测台/相机抽样；路径已脱敏为 <local>。",
+  "source": "rdd_timeline run 2026-11-28/run-live10；monitor ai.jsonl/tools.jsonl；numencam timeline",
+  "counts": {
+    "learner": 1,
+    "ai": 298,
+    "tool_call": 383,
+    "tool_result": 477,
+    "game_event": 108,
+    "task_chain": 12,
+    "decision_response": 9,
+    "decision_request": 8
+  },
+  "total": 1296,
+  "window": {
+    "first": "2026-11-28T00:44:09.750Z",
+    "last": "2026-11-28T01:22:37.874Z"
+  },
+  "files": [
+    {
+      "path": "timeline.jsonl",
+      "bytes": 352585,
+      "sha256": "b2d709753e846dce2e7c528859d14400961d7c4b23b5ec8ea1d5c675add5b7b1"
+    },
+    {
+      "path": "path.jsonl",
+      "bytes": 23578,
+      "sha256": "e5cd6b01792a1bb0e8ca8abfea3b88dc333b329589e0a285695e5dbea140aa23"
+    },
+    {
+      "path": "index.json",
+      "bytes": 799,
+      "sha256": "e6b522876e8839e88327d6c87e3ee8dedb07a9c4cf06dccc20f0fb07ba47a739"
+    },
+    {
+      "path": "query.mjs",
+      "bytes": 1388,
+      "sha256": "6b0d3e73edef0c9a04853ae9c36877850d9f3b9c796bf0bf9d65d07ed04af667"
+    },
+    {
+      "path": "ai-sample.jsonl",
+      "bytes": 8736,
+      "sha256": "07fd7e6dd9051986ef127817efa6df6548c607549572bf724bc9125de6f94cb4"
+    },
+    {
+      "path": "tools-sample.jsonl",
+      "bytes": 97960,
+      "sha256": "0392e4a7a4a2b3bf9d21d458bd9d41cf0d6914c4aa7b171b1ec09d077641359a"
+    },
+    {
+      "path": "camera-sample.jsonl",
+      "bytes": 2838,
+      "sha256": "3c2a090603f30c3c725a25a38784000c4fbeb6527f84f54dce5bb7849c2fd592"
+    }
+  ]
+}

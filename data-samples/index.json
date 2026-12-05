@@ -1,0 +1,31 @@
+{
+  "session": "ba18f5af",
+  "since": "2026-11-28T00:44:00Z",
+  "generatedAt": "2026-11-28T01:22:48.930Z",
+  "source": "<local>/config/numen/monitor",
+  "counts": {
+    "learner": 1,
+    "ai": 298,
+    "tool_call": 383,
+    "tool_result": 477,
+    "game_event": 108,
+    "task_chain": 12,
+    "decision_response": 9,
+    "decision_request": 8
+  },
+  "total": 1296,
+  "first": "2026-11-28T00:44:09.750Z",
+  "last": "2026-11-28T01:22:37.874Z",
+  "taskChainChanges": 12,
+  "positions": 93,
+  "files": [
+    "timeline.jsonl",
+    "path.jsonl",
+    "index.json",
+    "README.md",
+    "query.mjs"
+  ],
+  "pathPoints": 198,
+  "positionsNote": "positions=tool_result only; pathPoints=merged tool+log",
+  "note": "公开样本：完整 38 分钟运行（1296 事件）。source 路径已替换为占位。"
+}
