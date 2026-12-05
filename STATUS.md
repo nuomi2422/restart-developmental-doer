@@ -1,6 +1,6 @@
 # 当前状态：能据公开材料说到哪里
 
-**整理日期：2026-12-05。本次补当前宏观方向与统一验证口径；未重新跑游戏。** [首页](README.md) · [术语](GLOSSARY.md) · [入门](QUICKSTART.md) · [AI 专用通道](AI-ENTRY.md)
+**整理日期：2026-12-05。本次补当前宏观方向与统一验证口径；未重新跑游戏。** [首页](README.md) · [开发者通道](DEVELOPER.md) · [术语](GLOSSARY.md) · [入门](QUICKSTART.md) · [AI 专用通道](AI-ENTRY.md)
 
 ## 一眼看懂
 
