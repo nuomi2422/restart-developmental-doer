@@ -58,6 +58,26 @@
 - 当前正在按**新宿主版本**（MC 1.21.1 / NeoForge / Numen 0.1.5）重新贴代码；这是重贴，不是推倒重来。
 - 判断“现在到底能跑什么”：看 [STATUS.md](STATUS.md) 与内部施工单回填（071 等），不要只看目录、标题或旧文档日期。
 
+## 4.5 样例（脱敏，先感受“验证数据长什么样”）
+
+**一次运行的行为时间线（`rdd_timeline.list_runs` 摘要）**：
+
+| run | 时间 | 事件总数 | 构成 |
+|---|---|---|---|
+| 2026-11-28/run-live10 | 00:44–01:22 | 1296 | ai 298 · tool_call 383 · tool_result 477 · game_event 108 · task_chain 12 · decision 17 |
+
+**相机时间线（`numencam.cam_timeline`，节选）**：
+
+```json
+[
+  {"kind":"photo","phase":"snap","text":"相机绑非玩家实体测试","note":"luma=0.2764"},
+  {"kind":"photo","phase":"snap","text":"相机绕拍女仆(非玩家实体)","note":"luma=0.2141"},
+  {"kind":"photo","phase":"snap","text":"换回后:女仆应在前方","note":"luma=0.2418"}
+]
+```
+
+> 样例只展示结构，不含原始路径与个人信息；完整数据在本地监测台/时间线目录，公开仓不复制。
+
 ## 5. 5 分钟路线
 
 1. 本页（5 分钟）；
