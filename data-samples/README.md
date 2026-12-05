@@ -13,6 +13,7 @@
 | `ai-sample.jsonl` | 监测台 ai.jsonl 前 30 条（AI 事件流） |
 | `tools-sample.jsonl` | 监测台 tools.jsonl 前 30 条（工具调用） |
 | `camera-sample.jsonl` | 相机时间线最近 20 条（kind/phase/text/media 摘要） |
+| `video/self-rescue-60s.mp4` | 61 秒实机录屏（从 116 秒原始录制截取，未改画面） |
 | `manifest.json` | 每个文件的字节数与 **SHA-256 校验和** |
 
 ## 自己核一遍（不需要连游戏）

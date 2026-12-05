@@ -52,6 +52,16 @@
       "path": "camera-sample.jsonl",
       "bytes": 2838,
       "sha256": "3c2a090603f30c3c725a25a38784000c4fbeb6527f84f54dce5bb7849c2fd592"
+    },
+    {
+      "path": "video/self-rescue-60s.mp4",
+      "bytes": 10434568,
+      "sha256": "906c37c455a6123b27ae45cc73f31b052fd2dfad885bd8fbf58704497d61a213",
+      "note": "61 秒实机录屏；从 116 秒原始录制中截取（10s–70s），未改画面"
     }
-  ]
+  ],
+  "video": {
+    "source": "numencam 录制（061-b031-natural-self-rescue-20261125-034853）",
+    "note": "公开为截取片段，完整录制可在审核期间按需提供"
+  }
 }

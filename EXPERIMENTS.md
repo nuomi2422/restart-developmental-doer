@@ -40,6 +40,7 @@ AI-ENTRY 里的样例 run-live10 是一次 **38 分钟**的独立实机运行，
 
 - `timeline.jsonl`：一次 **38 分钟、1296 条事件**的完整时间线（可自行重算计数，与 `index.json` 对得上）；
 - `path.jsonl`：移动路径；`ai-sample.jsonl` / `tools-sample.jsonl` / `camera-sample.jsonl`：监测台与相机抽样；
+- `video/self-rescue-60s.mp4`：**61 秒实机录屏**（从 116 秒原始录制截取，未改画面）；
 - `manifest.json`：每个文件的**字节数与 SHA-256**；
 - 本机路径已替换为 `<local>`，不含账号与令牌。
 
