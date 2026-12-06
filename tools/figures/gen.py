@@ -74,7 +74,7 @@ def check_all():
         OUT = tmp
         for fn in (gen_banner, gen_two_layers, gen_verify, gen_pipeline,
                    gen_ui_language, gen_panel, gen_monitor, gen_repo, gen_ledger,
-                   gen_entry_map):
+                   gen_entry_map, gen_entry_arrows):
             fn()
         OUT = real_out
         bad = []
@@ -484,6 +484,40 @@ def gen_monitor():
 
 # ================================================================ 入口导览（三个通道）
 
+def gen_entry_arrows():
+    """三个单列箭头图 —— 放进 README 表格的每一格顶部。
+
+    ★ 为什么不把箭头画在一张大图里再靠像素对齐：
+      GitHub 的 Markdown/HTML 表格是**按内容自动分列**的，`width="33%"` 与
+      `<colgroup>` 都不生效（实测 colgroup 被忽略，列宽由文字长度决定）。
+      所以大图里的箭头横坐标无法与表格列稳定对齐 —— 文字一改就错位。
+      把箭头放进单元格后，箭头与它指向的入口同属一格，对齐由浏览器保证。
+
+    产出：assets/entry-arrow-1.svg / -2.svg / -3.svg（同一模板，只换编号与配色）
+    """
+    W, H = 240, 96
+    names = [("1", SIGNAL), ("2", SIGNAL), ("3", SIGNAL)]
+    for n, color in names:
+        s = head(W, H, f"入口 {n}", f"指向第 {n} 个通道入口")
+        s += f'<rect width="{W}" height="{H}" fill="{BG}"/>'
+        # 上缘一道 1px 分区线，与整图语言一致
+        s += rule(0, 0, W, RULE)
+        # 编号块（左侧）
+        s += num_block(16, 14, n, size=30, fs=17)
+        s += en(16, 68, "ENTRY", fs=10, fill=INK2)
+        # 大号向下箭头（实心三角 + 竖干），居中偏右，不与任何文字重叠
+        cx = 168
+        s += (f'<path d="M{cx - 5} 20 V58" stroke="{color}" stroke-width="9" '
+              f'stroke-linecap="butt" fill="none"/>')
+        s += (f'<path d="M{cx - 20} 56 L{cx + 20} 56 L{cx} 84 Z" fill="{color}"/>')
+        # 箭头左侧的引导小字（在竖干左侧，不压箭头）
+        s += en(cx - 34, 42, "GO", fs=11, fill=INK2, anchor="end")
+        s += en(cx - 34, 58, "BELOW", fs=11, fill=INK2, anchor="end")
+        s += '</svg>'
+        write(f"entry-arrow-{n}.svg", s)
+
+
+
 def gen_entry_map():
     """入口导览图 —— 三个通道的"分流箭头"。
 
@@ -540,9 +574,9 @@ def gen_entry_map():
         s += en(bx + 60, by + 56, et, fs=10)
         s += txt(bx + 60, by + 74, dest, fs=11, fill=SIGNAL)
 
-    # ---- 箭头下方的落点标签：提示"↓ 就是这一行"
+    # ---- 箭头下方的落点标签：指向下面表格每格顶部的箭头图
     for (n, name, dest, _, _), cx in zip(cards, xs):
-        s += txt(cx, TIP_Y + 28, "↓ 就是这一行", fs=12, fill=INK2, anchor="middle")
+        s += txt(cx, TIP_Y + 28, "↓ 下表对应格", fs=12, fill=INK2, anchor="middle")
 
     s += '</svg>'
     write("entry-map.svg", s)
@@ -891,3 +925,4 @@ if __name__ == "__main__":
         gen_repo()
         gen_ledger()
         gen_entry_map()
+        gen_entry_arrows()
