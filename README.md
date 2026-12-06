@@ -181,6 +181,7 @@
 - [GLOSSARY.md](GLOSSARY.md)：十个词看懂项目。
 - [QUICKSTART.md](QUICKSTART.md)：第一次来怎么读。
 - [docs/visuals.md](docs/visuals.md)：**图集** —— 数据路线、界面设计语言、游戏内面板、监测台结构、仓库拓扑、证据台账与全部实机截图。
+- [tools/figures/](tools/figures/README.md)：本页这些图**不是手画的**，是脚本生成的 —— 源、用法与一致性校验都在这里。
 - [data-samples/](data-samples/README.md)：一次完整运行的时间线、监测台/相机抽样与实机录屏，附校验和。
 - 源码：[minecraft-numen](https://github.com/nuomi2422/minecraft-numen/tree/main)（本仓旧源码已归档，不是当前实现）。
 - 授权与许可见各仓 LICENSE / CONTRIBUTING / DCO。

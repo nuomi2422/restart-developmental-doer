@@ -1,0 +1,8 @@
+# 文本文件统一按 LF 存入库，避免不同平台的换行差异造成无意义 diff。
+* text=auto eol=lf
+
+# 二进制资源不做换行转换
+*.png binary
+*.gif binary
+*.jar binary
+*.zip binary

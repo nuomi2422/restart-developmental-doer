@@ -182,3 +182,20 @@ node tools/check-entry.cjs
 - [QUICKSTART.md](QUICKSTART.md)：第一次来怎么读。
 - [图集 docs/visuals.md](docs/visuals.md)：全部视觉材料与实机截图一览。
 - [data-samples/](data-samples/README.md)：一次完整运行的时间线、监测台/相机抽样与 61 秒实机录屏，附校验和。
+
+## 9. 门面图件怎么维护
+
+本仓 `assets/` 下的 SVG 与 GIF **是生成物**，源在 [tools/figures/](tools/figures/README.md)。改图请改生成脚本后重新生成，不要直接改 `assets/` 里的文件。
+
+```bash
+cd tools/figures
+python3 gen.py            # 9 张主图 + banner.svg
+python3 gen_strip.py      # banner-strip.svg
+python3 gen.py --check    # 只校验：assets 与生成器是否仍一致（不一致退出码 1）
+python3 preview.py        # 本地预览 README 排版
+```
+
+`tools/check-entry.cjs`（门面入口自检）已内置图件一致性校验，改完图跑一次它就够。
+`assets/images/` 下的 PNG 是实机截图，没有脚本源，需重新实机抓取。
+
+两条硬规则：图里放不了可点击链接（GitHub 用 `<img>` 渲染 SVG，内部 `<a>` 会被过滤），所以指针一律用**编号**表达、由 README 正文给出**同号**跳转链接；改图增删指针编号时，README 正文里的链接要同步改。
