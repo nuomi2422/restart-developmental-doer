@@ -10,11 +10,17 @@
 
 ## 三个通道 · 按你的身份选一个
 
-**指针** ① [展示通道](#showcase)（你在这一页） · ② [开发者通道 → DEVELOPER.md](DEVELOPER.md) · ③ [AI 通道 → AI-ENTRY.md](AI-ENTRY.md)
+<p align="center">
+  <img src="assets/entry-map.svg" alt="入口导览：你是谁？三支向下的箭头分别指向 ① 展示通道（你在这一页）、② 开发者通道（DEVELOPER.md）、③ AI 通道（AI-ENTRY.md），箭头正下方就是对应的入口" width="100%">
+</p>
 
-- <a id="showcase"></a>**① 展示通道（本页）** —— 界面与监测台长什么样、实机跑出来是什么样。**正常玩家、只想看东西长什么样的，就停在这一页就够了。**
-- <a id="dev"></a>**② 开发者通道** —— 真实目录结构、构建配置、Harness 怎么驱动 AI、验证判据与取证方法、上手顺序。**给开发者的话：这一页只是设计与展示，不是用来了解项目具体设计的** —— 想看代码在哪、怎么构建、判据是什么、现在到哪一步，走 **② 开发者通道**。
-- <a id="ai"></a>**③ AI 通道** —— 给 AI 助手的阅读顺序：架构 MCP 驱动、四仓角色、验证工具与方法入口、指令与工具表、5 分钟路线。**有 AI 助手的话，先让它走 ③ 读完，再回来自己看。**
+<table>
+<tr>
+<td align="center" valign="top" width="33%"><a id="showcase"></a><strong>① 展示通道（本页）</strong><br>界面与监测台长什么样、实机跑出来是什么样。<br><strong>正常玩家、只想看东西长什么样的，就停在这一页就够了。</strong></td>
+<td align="center" valign="top" width="33%"><a id="dev"></a><strong>② 开发者通道</strong><br>真实目录结构、构建配置、Harness 怎么驱动 AI、验证判据与取证方法、上手顺序。<br><a href="DEVELOPER.md"><strong>→ DEVELOPER.md</strong></a><br><strong>给开发者的话：这一页只是设计与展示，不是用来了解项目具体设计的</strong> —— 想看代码在哪、怎么构建、判据是什么、现在到哪一步，走 ② 开发者通道。</td>
+<td align="center" valign="top" width="33%"><a id="ai"></a><strong>③ AI 通道</strong><br>给 AI 助手的阅读顺序：架构 MCP 驱动、四仓角色、验证工具与方法入口、指令与工具表、5 分钟路线。<br><a href="AI-ENTRY.md"><strong>→ AI-ENTRY.md</strong></a><br><strong>有 AI 助手的话，先让它走 ③ 读完，再回来自己看。</strong></td>
+</tr>
+</table>
 
 ## 五个问题（30 秒）
 

@@ -67,7 +67,9 @@ def convert(md):
         ln = lines[i]
 
         # 原始 HTML 块（<p align=...>、<a id=...> 等）
-        m = re.match(r'^<(p|a|div|details|summary)\b', ln)
+        # table 要整块透传：GitHub 会把 <table>…</table> 当成一个 HTML 块渲染，
+        # 如果在这里被转义成文字，本地预览就会与真实渲染不一致。
+        m = re.match(r'^<(p|a|div|details|summary|table)\b', ln)
         if m:
             block = [ln]
             tag = m.group(1)

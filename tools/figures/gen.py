@@ -71,7 +71,8 @@ def check_all():
     try:
         OUT = tmp
         for fn in (gen_banner, gen_two_layers, gen_verify, gen_pipeline,
-                   gen_ui_language, gen_panel, gen_monitor, gen_repo, gen_ledger):
+                   gen_ui_language, gen_panel, gen_monitor, gen_repo, gen_ledger,
+                   gen_entry_map):
             fn()
         OUT = real_out
         bad = []
@@ -478,6 +479,67 @@ def gen_monitor():
     write("monitor-map.svg", s)
 
 
+
+# ================================================================ 入口导览（三个通道）
+
+def gen_entry_map():
+    """入口导览图 —— 三个通道的"分流箭头"。
+
+    解决什么问题：README 首屏原来只有三行文字列表，读者容易直接划过去，
+    没意识到自己该走哪条通道。这张图把三个入口画成**从一条横线分叉下来的
+    三支向下的箭头**，箭头正下方就是 README 里对应的入口行，视觉上直接指路。
+
+    ★ 图里放不了可点击链接（GitHub 以 <img> 渲染 SVG，内部 <a> 会被过滤），
+      所以图上只给编号与名称，README 正文用同号链接承担跳转。
+    """
+    W, H = 1280, 320
+    s = head(W, H, "RDD 入口导览：按你的身份选一条",
+             "你是玩家、要看代码、还是带着 AI？三支箭头指向三个通道，箭头下方对应 README 的三个入口。")
+    s += grid(W, H)
+    s += topbar(W, "RDD · PICK YOUR PATH", "// THREE CHANNELS")
+
+    # ---- 布局：顶栏(0-46) → 卡片(62-150) → 分流横线 → 箭头 → 落点提示
+    # 卡片顶边必须在顶栏之下，否则会被顶栏压住。
+    CARD_Y, CARD_H = 64, 88
+    BAR_Y = CARD_Y + CARD_H + 18      # 横线所在 y
+    xs = [213, 640, 1067]
+    s += txt(48, BAR_Y - 24, "你是", fs=15, weight="700")
+    s += en(48, BAR_Y - 4, "WHO ARE YOU", fs=10)
+    s += f'<rect x="48" y="{BAR_Y}" width="1184" height="3" fill="{SIGNAL}"/>'
+
+    # ---- 三支箭头：横线向下分叉，末端是三角箭头
+    TIP_Y = BAR_Y + 76
+    for cx in xs:
+        # 竖干
+        s += (f'<path d="M{cx} {BAR_Y + 3} V{TIP_Y - 16}" stroke="{SIGNAL}" '
+              f'stroke-width="3" fill="none"/>')
+        # 三角箭头（向下指）
+        s += (f'<path d="M{cx - 13} {TIP_Y - 18} L{cx + 13} {TIP_Y - 18} L{cx} {TIP_Y} Z" '
+              f'fill="{SIGNAL}"/>')
+
+    # ---- 三个入口牌（箭头上方的标签）
+    cards = [
+        ("1", "展示通道", "你在这一页", "PLAYER / LOOK", INK),
+        ("2", "开发者通道", "去 DEVELOPER.md", "DEVELOPER / CODE", INK),
+        ("3", "AI 通道", "去 AI-ENTRY.md", "AI / AGENT", INK),
+    ]
+    for (n, name, dest, et, _), cx in zip(cards, xs):
+        bw, bh = 280, CARD_H
+        bx, by = cx - bw // 2, CARD_Y
+        s += cut_rect(bx, by, bw, bh, 12, PANEL2, RULE)
+        s += num_block(bx + 20, by + 20, n, size=28, fs=16)
+        s += txt(bx + 60, by + 34, name, fs=17, weight="700")
+        s += en(bx + 60, by + 56, et, fs=10)
+        s += txt(bx + 60, by + 74, dest, fs=11, fill=SIGNAL)
+
+    # ---- 箭头下方的落点标签：提示"↓ 就是这一行"
+    for (n, name, dest, _, _), cx in zip(cards, xs):
+        s += txt(cx, TIP_Y + 28, "↓ 就是这一行", fs=12, fill=INK2, anchor="middle")
+
+    s += '</svg>'
+    write("entry-map.svg", s)
+
+
 # ================================================================ 图 5 仓库拓扑
 
 
@@ -820,3 +882,4 @@ if __name__ == "__main__":
         gen_monitor()
         gen_repo()
         gen_ledger()
+        gen_entry_map()
