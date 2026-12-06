@@ -51,7 +51,8 @@ def rule(x, y, w, color=RULE):
 
 def write(name, svg):
     path = os.path.join(OUT, name)
-    with io.open(path, "w", encoding="utf-8") as f:
+    # newline="\n"：不把 \n 转成 \r\n，保证跨平台字节一致（见 gen.py 同处注释）
+    with io.open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(svg)
     print("wrote", path, len(svg), "bytes")
 

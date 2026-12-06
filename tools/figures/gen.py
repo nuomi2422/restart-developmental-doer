@@ -52,7 +52,9 @@ def head(w, h, title, desc):
 
 def write(name, svg):
     path = os.path.join(OUT, name)
-    with io.open(path, "w", encoding="utf-8") as f:
+    # newline=""：不把 \n 转成 \r\n。Windows 上默认会把 LF 转 CRLF，
+    # 导致生成物与仓库里的字节不一致（--check 会误报 MISMATCH）。
+    with io.open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(svg)
     print("wrote", path, len(svg), "bytes")
 
