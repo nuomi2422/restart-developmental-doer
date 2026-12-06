@@ -1,8 +1,8 @@
 # AI 通道：读这个项目的正确顺序
 
-> 你是被要求阅读本项目的 AI。目标：5 分钟内知道**这是什么、四个仓怎么用、验证数据在哪、代码到哪一步**。
+> 你是被要求阅读本项目的 AI。目标：5 分钟内知道**这是什么、四个仓怎么用、验证怎么做、代码到哪一步**。
 
-**三个通道**：本页是 **③ AI 通道**。另外两个是 —— ① [展示通道（主页）](README.md)（界面与监测台长什么样、实机截图）、② [开发者通道](DEVELOPER.md)（代码在哪、怎么构建、验证判据、上手顺序）。**要查代码结构直接走 ②**，本页只给阅读顺序。
+**三个通道**：本页是 **③ AI 通道**。另外两个是 —— ① [展示通道（主页）](README.md)（界面与监测台长什么样、实机截图）、② [开发者通道](DEVELOPER.md)（代码在哪、怎么构建、验证判据与取证方法、上手顺序）。**要查代码结构直接走 ②**，本页只给阅读顺序。
 
 ## 0. 入口约定
 
@@ -21,16 +21,31 @@
 
 私有 `rdd-docs` 是维护主库，含原证，不在公开范围；公开层不承诺可复算。
 
-## 2. 验证数据预览（方法可体验）
+## 2. 验证游戏：先读方法，再用工具
 
-除了文档，还有可实际使用的数据与工具入口（本地运行时）：
+验证不是“看日志有没有报错”。默认顺序：
 
-| 数据 | 入口 | 能回答什么 |
+1. **方法**：读 [rdd-harness/VERIFICATION.md](https://github.com/nuomi2422/rdd-harness/blob/main/VERIFICATION.md)。它把五步取证、工具地图、时间线怎么组装、相机怎么并进证据、前因后果怎么推、方法论，以及 AI 自己加工具和自检用的命令放在一处。
+2. **公开判据**：读 [工程/进游戏验证](https://github.com/nuomi2422/rdd-docs-public/tree/main/工程/进游戏验证)：001 核心工具、002 规范与盲点、004 一次运行取证清单。
+3. **实机取证**：`learner_case action=list` 选 run → `action=case` 绑定同一 `run/world_id/server_session/companion` 和带时区的 `from/to` → 先读 `coverage/narrative/verification/gaps` → `arch_verification` 对 `expected/forbidden/acceptance` → `video_probe` → `video_analyze` 连续 20～30 秒 → 回填验证卡或施工单。
+
+| 要回答 | 工具 | 关键边界 |
 |---|---|---|
-| 长程行为时间线 | `rdd_timeline` MCP：`list_runs` / `query_timeline` / `get_path` / `summary_window` | 一次运行里它到底做了什么、走了哪条路线 |
-| 学习者证据板 | `rdd_learner_evidence`：`learner_case` | 一次运行的事实序列、覆盖度、明确缺口（只读，不下结论） |
-| 相机与画面 | `numencam` MCP：`cam_state` / `cam_photo` / `cam_timeline` | 实机画面、拍摄记录与机位状态 |
-| 监测台 | `127.0.0.1:8776`（运行监测台服务时） | AI 实际收到的上下文原文、工具原文、任务链/资产/世界事实视图 |
+| 这次运行到底做了什么 | `rdd_timeline`：`list_runs` / `summary_window` / `query_timeline` / `get_event` / `get_path` / `get_raw` | 同一底层日志的另一个视图不是第二份独立证据 |
+| 一次运行的事实、覆盖与缺口 | `rdd_learner_evidence.learner_case`：`list` / `case` / `compare` | 叙述是事实序列，不是因果或裁决；`canAssess` ≠ 通过 |
+| 实机画面与相机台账 | `numencam`：`cam_state` / `cam_photo` / `cam_rec` / `cam_timeline` | 相机行单独成台账，按身份+窗口并入证据；媒体路径 ≠ 看过 |
+| 视频运动与节奏 | `video_probe` → `video_analyze` | 先规格，再看连续 20～30 秒；一帧不能定性 |
+| 材料够不够判 / 判据是否先冻结 | `bench.js health`、`exp-judge`、`exp-card` | 材料缺记未知；冻结后改卡拒绝出结论 |
+| 当时按什么设计预期 | `arch_verification` | 架构卡是预期，不是观察证据 |
+| AI 实际收到什么 | 本地监测台（8776，服务运行时） | 只读历史，不是现在，也不是世界后态 |
+
+**时间线怎么组装**：一次 run 一个目录；`timeline.jsonl` 每条带 `ts / kind / summary / ref`（`summary` 是结构化摘要）；`ai`、`decision_request/response`、`tool_call/result`、`game_event`、`task_chain`、`learner` 折进同一窗口；`path.jsonl` 是工具结果与日志合并出的移动点；相机台账不折入，按身份和窗口联查。缺流、断帧、时钟偏移、超过 10 分钟的相邻缺口（`WALL_CLOCK_GAP_LIKELY_SLEEP`）都要写。
+
+**相机怎么合体**：`cam_timeline` 记 `kind/phase/text/media/note` 和 `run/worldId/serverSession/companion/captureSession`；`learner_case` 来源选 `timeline + media` 时按同一身份和窗口联查。先 `cam_state` 只读核目标，静帧优先，录像按条；夜视/gamma 是干预，要标注。媒体路径不等于看过，画面必须 `video_probe` → `video_analyze`。
+
+**前因后果**：时间线只给事实序列。把观察事实、工具回执、模型自述、竞争解释分开；追“输入 → 决策/实际上下文 → 工具调用 → 身体动作 → 世界后态 → 任务恢复”；找能区分解释的最小检查。日志没有事件 ≠ 事件没有发生，单次成功 ≠ 长期稳定，合法等待 ≠ 低效。
+
+**自主管理**：`registry.json`（工具目录，条数以文件为准）/ `tool-layers.json` 是按需发现视图，目录登记不等于已加载或有效。AI 可以按公开 001 §6 登记非核心扩展（`待验 → 样例已验 → 有用（限场景）`），核心标记只由主人加。自检先跑 `node bin/harness-gate.js selftest`、`node bin/exp-card.js selftest`、`node bin/exp-judge.js --selftest`；时间线/材料用 `node bin/bench.js timeline <runDir>`、`node bin/bench.js health <runDir>`；命令在 rdd-harness 仓根执行，是否可用以本机实际注册为准。
 
 > 这些是项目内数据/工具，用来让 AI **体验验证环节的方法论**；公开仓库不复制原始日志。
 
@@ -69,7 +84,7 @@
 
 | run | 时间 | 事件总数 | 构成（总和 1296） |
 |---|---|---|---|
-| 2026-11-28/run-live10（一次 38 分钟的实机运行） | 00:44–01:22 | 1296 | learner 1 · ai 298 · tool_call 383 · tool_result 477 · game_event 108 · task_chain 12 · decision 17（request 8 + response 9） |
+| 2026-11-28/run-live10（一次 38 分钟的实机运行） | 00:44–01:22 | 1296 | learner 1 · ai 298 · tool_call 383 · tool_result 477 · game_event 108 · task_chain 12 · decision_request 8 · decision_response 9 |
 
 **相机时间线（`numencam.cam_timeline`，节选）**：
 
@@ -88,7 +103,7 @@
 1. 本页（5 分钟）；
 2. 架构 MCP：`arch_overview` → `arch_flows` → `arch_focus taskchain`（先看任务链线 027）；
 3. 源码：SOURCE-MAP 目录表 → 对应模块；
-4. Harness：AGENTS.md 指针树 + registry + 上传纪律；
+4. Harness：AGENTS.md 指针树 + VERIFICATION.md + registry + 上传纪律；
 5. 状态与证据：STATUS、EXPERIMENTS、公开决策页；
 6. 想在本地体验验证方法：跑一次 8776 监测台，或调 `rdd_timeline` 看一次 run 的轨迹。
 

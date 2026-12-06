@@ -65,6 +65,7 @@
 
 - **指针树**：全局入口（宪法 / 项目指针 / 压缩指针）→ 项目入口 → 按需展开的规范、岗位卡、工具与技能。不把整库灌进上下文。
 - **工具注册**：`registry.json` 是工具目录（当前 85 条，`version 2`），`tool-layers.json` 是按需发现视图。**目录登记不证明工具已加载或有效。**
+- **验证入口**：AI 和开发者走同一套 —— 先读 [rdd-harness/VERIFICATION.md](https://github.com/nuomi2422/rdd-harness/blob/main/VERIFICATION.md)，再按 `工程/进游戏验证` 的判据取证；AI 不靠“工具返回成功”签字，见 §3。
 - **门禁**：现只剩两项固定 —— `preflight` 的 **DEPLOY**（目标实例部署与包件）与 `postflight` 的 **RECORD**（本次文档质量）。旧的 workflow/role/timer/commit/index 门禁已退役。
 - **角色**：`commander`（指挥官，掌握意图与验收）、`worker`（主干活，主工兼集成与唯一受管部署）、`learner`（外部学习）、`thinker`（思考者，低频架构决策）、`scout`（监督者，仅故障恢复）、`executor`（执行者）。角色只选择适用检查，**不放宽判据**。
 - **环境**：MCP 端口 `8765`（`8766` 已停用）、监测台 `8776`；`RDD_ROOT` 可覆盖路径根锚点。
@@ -88,6 +89,19 @@
 ## 3. 验证判据：完成只认世界后态
 
 **源码 → 测试 → 构建 → 安装 → 实际调用 → 世界后态。** 前五级都只是必要条件：工具返回成功 **≠** 游戏目标完成。公开仓的每个结论都要能指回这一串的某一级；**指不回去的写「未验证」，不写「已完成」。**
+
+### 一次验证怎么走
+
+1. **定判据与反例**：预期、禁止、允许例外；先冻结再跑。
+2. **选运行与身份**：`run / world / session / companion` 与带时区的时间窗。
+3. **取同窗证据**：`learner_case`（`timeline / media / state / tools / context / taskchain`），先读 `coverage / narrative / gaps`。
+4. **对架构预期**：`arch_verification` 的 `expected / forbidden / acceptance`；架构卡不是观察证据。
+5. **看画面**：`video_probe` → `video_analyze` 连续 20～30 秒；媒体路径不等于看过。
+6. **回填**：只写 通过（限范围）/ 失败 / 证据不足 / 未验 / 待复验。
+
+完整方法、工具命令、时间线组装、相机合体、因果推理与 AI 自己加工具的规则见 [rdd-harness/VERIFICATION.md](https://github.com/nuomi2422/rdd-harness/blob/main/VERIFICATION.md)。公开判据与盲点见 [工程/进游戏验证](https://github.com/nuomi2422/rdd-docs-public/tree/main/工程/进游戏验证)：001 核心工具、002 规范与盲点、004 一次运行取证清单。
+
+边界：时间线是事实序列，不是因果；`canAssess` 只表示有证据可看；日志没有事件 ≠ 事件没有发生；单次成功或单测数量不证明长期稳定。
 
 配套判据文档：[通用验证经验](https://github.com/nuomi2422/rdd-docs-public/blob/main/入门/001-测试与实际生效摘要.md)。
 
